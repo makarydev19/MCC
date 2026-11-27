@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
 import { getProject } from './apis';
+import { coverUrl } from './projects';
 
-const BASE_URL = 'https://mcc-egy.com';
+export const BASE_URL = 'https://mcc-egy.com';
 
 export const metadataConfig = {
   home: {
@@ -96,9 +97,17 @@ export const metadataConfig = {
   },
 };
 
-// Function to generate metadata for project detail pages
+// Metadata for project detail pages. Never throws: a Sanity outage must not break <head>.
 export async function generateProjectMetadata(slug: string): Promise<Metadata> {
-  const project = await getProject(slug);
+  let project: Awaited<ReturnType<typeof getProject>> = null;
+  try {
+    project = await getProject(slug);
+  } catch {
+    return {
+      title: 'Our Projects - Modern Construction Company',
+      description: metadataConfig.projects.description,
+    };
+  }
 
   if (!project) {
     return {
@@ -107,27 +116,19 @@ export async function generateProjectMetadata(slug: string): Promise<Metadata> {
     };
   }
 
-  // Ensure the cover image is a string (extract `url` if it's an object)
-  const coverImageUrl =
-    typeof project.coverImage === 'string'
-      ? project.coverImage
-      : project.coverImage?.url || '/default-project.jpg'; // Fallback if undefined
+  const coverImageUrl = coverUrl(project) ?? `${BASE_URL}/MCC-LOGO.png`;
+  const title = `${project.projectName} | Modern Construction Company`;
+  const description = `Explore the details of ${project.projectName}, a project by Modern Construction Company.`;
 
   return {
-    title: `${project.projectName} | Modern Construction Company`,
-    description: `Explore the details of ${project.projectName}, a project by Modern Construction Company.`,
+    title,
+    description,
+    alternates: { canonical: `${BASE_URL}/projects/${project.slug.current}` },
     openGraph: {
-      title: `${project.projectName} | Modern Construction Company`,
-      description: `Explore the details of ${project.projectName}, a project by Modern Construction Company.`,
-      url: `https://mcc-egy.com/projects/${project.slug.current}`,
-      images: [
-        {
-          url: coverImageUrl, // Ensure this is a string
-          width: 1200,
-          height: 630,
-          alt: `${project.projectName} Cover Image`,
-        },
-      ],
+      title,
+      description,
+      url: `${BASE_URL}/projects/${project.slug.current}`,
+      images: [{ url: coverImageUrl, width: 1200, height: 630, alt: `${project.projectName} Cover Image` }],
       type: 'article',
     },
   };

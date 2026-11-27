@@ -1,20 +1,19 @@
-import { MetadataRoute } from 'next';
-import { getProjects } from '@/libs/apis';
+import type { MetadataRoute } from 'next';
+import { getProjectsSafe } from '@/libs/apis';
+
+export const revalidate = 3600;
+
+const BASE = 'https://mcc-egy.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await getProjects();
-
-  const staticPages = [
-    { url: 'https://mcc-egy.com', lastModified: new Date() },
-    { url: 'https://mcc-egy.com/about', lastModified: new Date() },
-    { url: 'https://mcc-egy.com/services', lastModified: new Date() },
-    { url: 'https://mcc-egy.com/projects', lastModified: new Date() },
-    { url: 'https://mcc-egy.com/contact', lastModified: new Date() },
-  ];
-
-  const projectPages = projects.map((project) => ({
-    url: `https://mcc-egy.com/projects/${project.slug}`,
+  const projects = (await getProjectsSafe()) ?? [];
+  const staticPages = ['', '/about', '/services', '/projects', '/contact'].map((p) => ({
+    url: `${BASE}${p}`,
+    lastModified: new Date(),
   }));
-
+  // Fixed: the old sitemap used `project.slug` (an object) and produced /projects/[object Object].
+  const projectPages = projects
+    .filter((p) => !p.isHidden && p.slug?.current)
+    .map((p) => ({ url: `${BASE}/projects/${p.slug.current}` }));
   return [...staticPages, ...projectPages];
 }
