@@ -68,7 +68,8 @@ Local QA without Sanity access: `MCC_SANITY_MOCK=1 npm run build && MCC_SANITY_M
 src/
   app/(web)/          layout (head script, header, footer, preloader, cursor), template (page curtain),
                       page.tsx (home), about/, services/, projects/, projects/[slug]/, contact/,
-                      loading, error, not-found
+                      error, not-found (no loading.tsx on purpose: its Suspense boundary
+                      hides streamed HTML from no-JS clients; every route is static/ISR anyway)
   app/(cms)/studio/   Sanity Studio
   app/sitemap.ts, robots.ts
   animations/         gsap.ts (plugins + media queries), MotionScope.tsx + recipes.ts (data-attribute
