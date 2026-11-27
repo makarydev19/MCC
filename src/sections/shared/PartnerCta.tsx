@@ -5,7 +5,7 @@ import { LinkButton } from '@/components/ui/LinkButton';
 export function PartnerCta() {
   return (
     <section aria-labelledby="partner-title" className="relative overflow-hidden bg-ink text-paper">
-      <div className="absolute inset-0 opacity-45">
+      <div aria-hidden="true" className="absolute inset-0 opacity-45">
         <RevealImage src={partnerCta.image} alt="" sizes="100vw" className="h-full w-full" parallax={10} noReveal />
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/30" />
