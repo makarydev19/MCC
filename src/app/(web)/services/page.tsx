@@ -1,24 +1,17 @@
 import { metadataConfig } from '@/libs/metadata';
-import {
-  LandingSection,
-  ServicesCards,
-  ServicesContent,
-} from '@/sections/3-ServicesSections';
+import { MotionScope } from '@/animations/MotionScope';
+import { ServicesHero, ServicesOverview, ServicesDetails } from '@/sections/services/ServicesContent';
+import { PartnerCta } from '@/sections/shared/PartnerCta';
 
 export const metadata = metadataConfig.services;
 
-const page = () => {
+export default function ServicesPage() {
   return (
-    <>
-      <LandingSection />
-      <section className="lg:px-1 px-5 md:-mt-5 -mt-48 sticky rounded-3xl bg-LightModeBG dark:bg-DarkModeBG">
-        <section className="pt-20">
-          <ServicesCards />
-          <ServicesContent />
-        </section>
-      </section>
-    </>
+    <MotionScope>
+      <ServicesHero />
+      <ServicesOverview />
+      <ServicesDetails />
+      <PartnerCta />
+    </MotionScope>
   );
-};
-
-export default page;
+}

@@ -1,37 +1,63 @@
 import { metadataConfig } from '@/libs/metadata';
-import {
-  ContactUsForm,
-  LandingSection,
-  MCCInformation,
-} from '@/sections/5-ContactSections';
+import { company, contactCopy } from '@/content/site';
+import { MotionScope } from '@/animations/MotionScope';
+import { PageHero } from '@/sections/shared/PageHero';
+import { ContactForm } from '@/sections/shared/ContactForm';
+import { ContactInfo } from '@/sections/shared/ContactInfo';
+import { SectionLabel } from '@/components/ui/SectionLabel';
 
 export const metadata = metadataConfig.contact;
 
-const page = () => {
+export default function ContactPage() {
   return (
-    <section className="lg:pb-20 pb-10">
-      <LandingSection />
-      <div className="px-2 mx-auto py-10 sm:px-6 lg:px-8 max-w-7xl bg-LightModeBG dark:bg-DarkModeBG rounded-3xl -mt-20 relative">
-        <div className="max-w-5xl mx-auto my-1 sm:my-5 flex flex-col gap-y-5">
-          <MCCInformation />
-          {/* Map Location */}
-          <iframe
-            className="w-[100%] border-0 rounded-md"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.860014100586!2d31.19624177468242!3d30.04087367492535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145847dfadab6abb%3A0x613111d2768cb9b8!2zTUNDIC0g2LTYsdmD2Kkg2KfZhNin2YbYtNin2KHYp9iqINin2YTYrdiv2YrYq9ipINmE2YTZhdmC2KfZiNmE2KfYqg!5e0!3m2!1sen!2seg!4v1729085172479!5m2!1sen!2seg"
-            width="600"
-            height="450"
-            allowFullScreen
-            title="Location Map"
-            referrerPolicy="no-referrer-when-downgrade"
-            loading="eager"
-          />
-        </div>
-      </div>
-      <div className="mx-auto max-w-5xl">
-        <ContactUsForm />
-      </div>
-    </section>
-  );
-};
+    <MotionScope>
+      <PageHero
+        label={contactCopy.pageTitle}
+        image={contactCopy.pageImage}
+        imageAlt="MCC villas at Porto October"
+        title={
+          <>
+            Contact <span className="text-red-soft">Us</span>
+          </>
+        }
+      >
+        <p data-intro="" className="mt-6 max-w-2xl text-lead text-paper/80">
+          {contactCopy.pageSub}
+        </p>
+      </PageHero>
 
-export default page;
+      <section aria-label="Contact details" className="py-20 lg:py-28">
+        <div className="container-x">
+          <ContactInfo />
+          <div data-fade="" className="mt-4 aspect-[4/5] w-full overflow-hidden border border-line sm:aspect-[16/9] lg:aspect-[21/9]">
+            <iframe
+              className="h-full w-full grayscale-[0.6] transition-[filter] duration-700 hover:grayscale-0"
+              src={company.mapEmbedUrl}
+              title="MCC office location on Google Maps"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="form-title" className="pb-24 lg:pb-36">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionLabel>Write to us</SectionLabel>
+            <h2 id="form-title" data-split="" className="display mt-6 text-h2">
+              How may we <span className="text-red">assist</span> you...
+            </h2>
+            <p data-fade="" className="mt-6 text-lead text-fg-2">
+              {contactCopy.homeSub}
+            </p>
+          </div>
+          <div data-fade="" className="lg:col-span-8">
+            <ContactForm title={contactCopy.formTitle} />
+          </div>
+        </div>
+      </section>
+    </MotionScope>
+  );
+}

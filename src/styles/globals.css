@@ -1,299 +1,389 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-@layer utilities {
-  .text-balance {
+@import 'tailwindcss';
+
+/* Dark mode follows the `.dark` class on <html> (set before paint by the head script). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   MCC tokens (DESIGN.md §3)
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #faf9f6;
+  --bg-2: #efece6;
+  --fg: #121518;
+  --fg-2: #4e545a;
+  --line: rgb(18 21 24 / 0.14);
+  --red: #c72124;
+  --header-h: 72px;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0d1215;
+  --bg-2: #151b1f;
+  --fg: #edeae4;
+  --fg-2: #a3a9ae;
+  --line: rgb(237 234 228 / 0.14);
+  --red: #f0484a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-line: var(--line);
+  --color-red: var(--red);
+  --color-red-brand: #c72124;
+  --color-red-soft: #f0484a;
+  --color-ink: #0d1215;
+  --color-ink-2: #151b1f;
+  --color-paper: #faf9f6;
+  --color-mute: #a3a9ae;
+
+  --font-display: var(--font-archivo), 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-hero: clamp(2.6rem, 0.9rem + 7.2vw, 9rem);
+  --text-hero--line-height: 0.92;
+  --text-statement: clamp(1.75rem, 0.95rem + 3.6vw, 4.75rem);
+  --text-statement--line-height: 1.04;
+  --text-h2: clamp(2.25rem, 1.15rem + 4.5vw, 6rem);
+  --text-h2--line-height: 0.95;
+  --text-h3: clamp(1.375rem, 1.05rem + 1.25vw, 2.25rem);
+  --text-h3--line-height: 1.08;
+  --text-numeral: clamp(3rem, 1.5rem + 5.4vw, 6.75rem);
+  --text-numeral--line-height: 0.9;
+  --text-lead: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-crane: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-red-brand);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
 }
 
-/* Custom class to hide scrollbar */
-.hide-scrollbar::-webkit-scrollbar {
+/* Native-scroll lock (touch / reduced motion, where Lenis is not running). */
+html.scroll-locked {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------ */
+@utility container-x {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  @media (width >= 48rem) {
+    padding-inline: 32px;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 56px;
+  }
+}
+
+@utility label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* Static blueprint grid (absolute, never fixed): 4 columns, 12 at >=1024px. */
+@utility blueprint {
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: calc((100% - 32px) / 4) 100%;
+  background-position: 16px 0;
+  @media (width >= 64rem) {
+    background-size: calc((min(100%, 1440px) - 112px) / 12) 100%;
+    background-position: max(56px, calc(50vw - 664px)) 0;
+  }
+}
+
+@utility outline-num {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--fg-2);
+}
+
+/* ------------------------------------------------------------------
+   Components
+   ------------------------------------------------------------------ */
+@layer components {
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.3s var(--ease-expo),
+    color 0.3s var(--ease-expo),
+    border-color 0.3s var(--ease-expo);
+}
+.btn-red {
+  background: var(--color-red-brand);
+  color: #fff;
+}
+.btn-red:hover {
+  background: #a51b1e;
+}
+.btn-ghost {
+  border: 1px solid currentColor;
+}
+.btn-ghost:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+.btn-ghost-paper {
+  border: 1px solid rgb(250 249 246 / 0.5);
+  color: var(--color-paper);
+}
+.btn-ghost-paper:hover {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.btn .btn-arrow {
+  transition: transform 0.4s var(--ease-expo);
+}
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Underline link */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.5s var(--ease-expo);
+}
+.link-line:hover,
+.link-line[aria-current='page'] {
+  background-size: 100% 1px;
+}
+}
+
+/* SplitText helpers. No permanent will-change on words (layer churn on phones). */
+.split-line {
+  will-change: transform;
+}
+
+/* Header hide-on-scroll (transform only). */
+.site-header {
+  transition:
+    transform 0.6s var(--ease-expo),
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+.site-header[data-hidden='true'] {
+  transform: translateY(-100%);
+}
+
+/* Logo marquee (CSS transform loop). */
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-track[data-reverse='true'] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hero Ken Burns (transform only). */
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.kenburns {
+  animation: kenburns 7s var(--ease-expo) both;
+}
+
+/* Horizontal gallery: native scroll-snap by default, pinned GSAP track on desktop. */
+[data-hscroll-viewport] {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+[data-hscroll-viewport]::-webkit-scrollbar {
   display: none;
 }
-
-.hide-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+[data-hscroll-track] > * {
+  scroll-snap-align: start;
+}
+.is-pinned [data-hscroll-viewport] {
+  overflow: hidden;
+  scroll-snap-type: none;
 }
 
-/*scrollbar style*/
-
-::-webkit-scrollbar {
-  width: 8px;
+/* Preloader: hidden unless the head script opted in (JS on, motion OK, first visit). */
+.preloader {
+  display: none;
 }
-
-::-webkit-scrollbar-track {
-  background: rgb(0, 0, 0);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(211, 211, 211, 0.326);
-  border-radius: 5px;
-}
-
-.sidebar:hover::-webkit-scrollbar-thumb {
-  background: #454545;
-}
-
-.rounded-background-home {
-  border-radius: 0rem 0rem 40rem 40rem;
-}
-
-.rounded-background-pages {
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
-  /* height: 90vh; */
-  border-radius: 0rem 0rem 100rem 100rem;
-}
-
-.active {
-  @apply border-b-[1.2px] border-spacing-12 border-secondary dark:text-red-500 text-secondary font-bold;
-}
-
-.services-bg {
-  background: url(/Porto-October/IMG_0025.JPG) no-repeat center / cover;
-}
-
-.findConstructionTeam-bg {
-  background: url(/IMG_20210809_144241.jpg) no-repeat center / cover;
-}
-
-.aboutUs-page-bg {
-  background: url(/Porto-October/IMG_20171019_160406.jpg) no-repeat center /
-    cover;
-}
-
-.contactUs-page-bg {
-  background: url(/Porto-October/IMG_0053.JPG) no-repeat center / cover;
-}
-
-hr {
-  height: 1.4px;
-  margin: 0 auto;
-  margin-top: 2.5rem;
-}
-
-.underline {
-  color: #141414;
-  height: 1.5px;
-  margin-top: 0.7rem;
-}
-
-.swiper {
-  width: 100%;
-  height: 100%;
-}
-
-.swiper-slide {
-  text-align: center;
-  /* Center slide text vertically */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-p {
-  @apply font-inter;
-}
-
-.btn-primary {
-  @apply py-3 md:py-4 bg-secondary dark:bg-zinc-900 dark:text-white border-[1px] border-[#efefef22] text-white rounded-xl md:rounded-2xl shadow-lg shadow-black font-bold text-base md:text-xl hover:scale-110 duration-300 transition-all;
-}
-
-.btn-tertiary {
-  @apply px-6 md:px-[50px] lg:px-[72px] py-2 md:py-5 bg-secondary rounded-lg md:rounded-2xl shadow-sm shadow-primary text-white font-bold text-base md:text-xl hover:scale-110 duration-300 transition-all;
-}
-
-.img {
-  @apply object-cover w-full h-full;
-}
-
-.scale-animation {
-  @apply hover:scale-125 transition-all duration-700;
-}
-
-.font-heading {
-  @apply md:text-6xl text-4xl font-roboto text-gray-800 font-bold;
-}
-
-.font-title {
-  @apply md:text-2xl text-center text-lg text-gray-800;
-}
-
-.font-normal {
-  @apply text-sm md:text-base;
-}
-
-.custom-swiper-button-next,
-.custom-swiper-button-prev {
-  /* color: #fff; */
-  width: 40px;
-  height: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 35%;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-}
-
-.custom-swiper-button-next {
-  right: 10px;
-}
-
-.custom-swiper-button-prev {
-  left: 10px;
-}
-
-.custom-swiper-button-next::after,
-.custom-swiper-button-prev::after {
-  font-family: 'Swiper';
-  font-size: 20px;
-  line-height: 1;
-  text-transform: none;
-  letter-spacing: 0;
-  text-transform: none;
-  content: '';
-}
-
-.custom-swiper-button-next:hover,
-.custom-swiper-button-prev:hover {
-  background-color: rgba(0, 0, 0, 0.7);
-}
-
-.backdrop-blur-custom {
-  -webkit-backdrop-filter: blur(3rem); /* Safari */
-  backdrop-filter: blur(3rem); /* Other browsers */
-}
-
-.backdrop-blur-custom2 {
-  -webkit-backdrop-filter: blur(5rem); /* Safari */
-  backdrop-filter: blur(5rem); /* Other browsers */
-}
-
-.overlay {
-  border-image: fill 0 linear-gradient(#0001, #000);
-}
-
-.customSwiper {
-  --swiper-navigation-color: #fff;
-  --swiper-pagination-color: #fff;
-}
-
-.customSlide {
-  transition:
-    transform 0.5s ease-in-out,
-    opacity 0.5s ease-in-out;
-  opacity: 0;
-  transform: translateX(100%);
-}
-
-.customSwiper .swiper-slide-active .customSlide {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.customSwiper .swiper-slide-prev .customSlide,
-.customSwiper .swiper-slide-next .customSlide {
-  opacity: 0.5;
-  transform: translateX(-50%);
-}
-
-.mySwiper .thumbs {
-  width: 25%;
-  height: 100%;
-  opacity: 0.5;
-}
-
-.mySwiper .swiper-slide-thumb-active {
-  opacity: 1;
-}
-
-/* Loading Style */
-.loader {
-  width: 50px;
-  aspect-ratio: 1.154;
-  position: relative;
-  background: conic-gradient(
-    from 120deg at 50% 64%,
-    #0000,
-    #ff1919 1deg 120deg,
-    #0000 121deg
-  );
-  animation: l27-0 1.5s infinite cubic-bezier(0.3, 1, 0, 1);
-}
-
-.loader:before,
-.loader:after {
-  content: '';
-  position: absolute;
+html.show-preloader .preloader {
+  position: fixed;
   inset: 0;
-  background: inherit;
-  transform-origin: 50% 66%;
-  animation: l27-1 1.5s infinite;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-ink);
+  padding: 16px;
+  text-align: center;
 }
 
-.loader:after {
-  --s: -1;
+/* Hero intro: only the first frame is pre-hidden, and only while html.js-intro is set
+   (removed by the intro or by the 4.5s failsafe in the head script). */
+html.js-intro [data-intro],
+html.js-intro [data-split='intro'] {
+  opacity: 0;
 }
 
-@keyframes l27-0 {
-  0%,
-  30% {
-    transform: rotate(0);
+/* Custom cursor (desktop fine pointer only). */
+.cursor-layer {
+  display: none;
+}
+html.has-cursor .cursor-layer {
+  display: block;
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 95;
+  pointer-events: none;
+  border-radius: 999px;
+  opacity: 0;
+  visibility: hidden;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--color-red-brand);
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid rgb(127 127 127 / 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 0.4s var(--ease-expo),
+    height 0.4s var(--ease-expo),
+    margin 0.4s var(--ease-expo),
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.cursor-ring[data-state='link'] {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-color: var(--color-red-brand);
+}
+.cursor-ring[data-state='view'] {
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  background: var(--color-red-brand);
+  border-color: transparent;
+}
+.cursor-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cursor-ring[data-state='view'] .cursor-label {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: no loops, no smooth behaviour.
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
   }
-
-  70% {
-    transform: rotate(120deg);
+  .marquee-track [data-dup] {
+    display: none;
   }
-
-  70.01%,
-  100% {
-    transform: rotate(360deg);
+  .kenburns {
+    animation: none;
   }
-}
-
-@keyframes l27-1 {
-  0% {
-    transform: rotate(calc(var(--s, 1) * 120deg)) translate(0);
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-
-  30%,
-  70% {
-    transform: rotate(calc(var(--s, 1) * 120deg))
-      translate(calc(var(--s, 1) * -5px), 10px);
-  }
-
-  100% {
-    transform: rotate(calc(var(--s, 1) * 120deg)) translate(0);
-  }
-}
-
-:root {
-  --vh: 1vh; /* Fallback value */
-}
-
-html,
-body {
-  height: calc(var(--vh) * 100); /* Use the fixed viewport height */
-}
-
-/* Use the --vh variable for heights */
-.full-height {
-  height: calc(var(--vh, 1vh) * 100);
-}
-
-#__next {
-  height: 100%; /* Ensure full height for the Next.js app wrapper */
-}
-
-.h-screen {
-  height: calc(var(--vh) * 100); /* Tailwind utility for full-height */
 }

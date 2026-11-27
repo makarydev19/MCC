@@ -1,15 +1,11 @@
-"use client";
+import { PageCurtain } from '@/animations/PageCurtain';
 
-import { motion } from "framer-motion";
-
+/** Remounts on every navigation: plays the enter curtain (client navigations only). */
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
-    <motion.div
-      initial={{ y: -50, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ ease: "easeInOut", duration: 0.75 }}
-    >
+    <>
+      <PageCurtain />
       {children}
-    </motion.div>
+    </>
   );
 }
