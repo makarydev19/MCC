@@ -30,6 +30,7 @@ export const Links: NavLink[] = [
 /* ---------------- Home ---------------- */
 
 export const HomeBackgrounds: string[] = [
+  '/Vinci/Vinci (14).jpeg',
   '/LandingImages/IMG_0045.JPG',
   '/Administrative-building/IMG-20241107-WA0010.jpg',
   '/LandingImages/IMG_0053.JPG',
@@ -96,7 +97,7 @@ export const whoWeAre = {
     'With a well-respected track record behind us, and a solid outlook ahead, we’ve learned that our collaborative experiences with a variety of projects creates exceptional solutions and results for our clients.',
   ],
   images: [
-    { src: '/Porto-October/G6832.jpg', alt: 'MCC construction site at Porto October' },
+    { src: '/Vinci/Vinci (5).jpeg', alt: 'Vinci project by MCC' },
     { src: '/Porto-October/IMG_20181016_161451.jpg', alt: 'Completed residential building by MCC' },
   ],
 };
@@ -114,8 +115,8 @@ export const chairman = {
     {
       heading: 'Our long term vision',
       body: 'We are passionate about fostering a strong, sustainable and profitable growth through which every stakeholder has an opportunity to attain quality of life. To make our vision a reality, we commit to delivering excellence and value across all levels of engagement.',
-      image: '/Porto-Minya/building2.jpg',
-      alt: 'Porto Minya Building',
+      image: '/Vinci/Vinci (8).jpeg',
+      alt: 'Vinci building',
     },
   ],
 };
@@ -219,8 +220,11 @@ export const servicesPage = {
 /* ---------------- Projects ---------------- */
 
 export const FeaturedProject: string[] = [
+  '/Vinci/Vinci (14).jpeg',
+  '/Capital Hights.jpg',
   '/Sia-Lagoons/WhatsApp Image 2024-08-26 at 1.27.42 PM (3).jpeg',
   '/HUB-Mall/WhatsApp Image 2025-01-02 at 8.52.59 PM.jpeg',
+  '/Vinci/Vinci (5).jpeg',
   '/Porto-October/SAM_6832.jpg',
   '/Porto-Said/IMG-20200815-WA0059.jpg',
   '/Oriental-Wavers/DSC00999.png',
